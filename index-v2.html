@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinpoint Time Finder</title>
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Pinpoint Time Finder</h1>
+      <p>Click anywhere on the map, use GPS, or enter coordinates to get exact local &amp; solar time.</p>
+    </header>
+
+    <section class="controls">
+      <div class="input-group">
+        <label for="latInput">Latitude</label>
+        <input type="number" id="latInput" step="0.0001" min="-90" max="90" value="12.2958" />
+      </div>
+      <div class="input-group">
+        <label for="lngInput">Longitude</label>
+        <input type="number" id="lngInput" step="0.0001" min="-180" max="180" value="76.6394" />
+      </div>
+      <button id="goBtn" class="btn primary">Pinpoint</button>
+      <button id="gpsBtn" class="btn secondary">Use My GPS</button>
+    </section>
+
+    <section class="presets">
+      <button class="preset-btn" data-lat="12.2958" data-lng="76.6394">Mysuru</button>
+      <button class="preset-btn" data-lat="28.6139" data-lng="77.2090">New Delhi</button>
+      <button class="preset-btn" data-lat="51.5074" data-lng="-0.1278">London</button>
+      <button class="preset-btn" data-lat="40.7128" data-lng="-74.0060">New York</button>
+      <button class="preset-btn" data-lat="35.6762" data-lng="139.6503">Tokyo</button>
+      <button class="preset-btn" data-lat="-33.8688" data-lng="151.2093">Sydney</button>
+    </section>
+
+    <div class="map-wrapper">
+      <canvas id="worldMap" width="900" height="450"></canvas>
+      <div id="coordsLabel" class="coords-badge">12.2958° N, 76.6394° E</div>
+    </div>
+
+    <section class="clocks">
+      <div class="card">
+        <span class="badge solar">True Solar Time</span>
+        <div id="solarTime" class="time-display">--:--:--</div>
+        <div id="solarDate" class="date-display">---</div>
+        <div id="eotInfo" class="meta">Equation of Time: -- min</div>
+      </div>
+
+      <div class="card">
+        <span class="badge zone">Longitudinal Zone Time</span>
+        <div id="zoneTime" class="time-display">--:--:--</div>
+        <div id="zoneDate" class="date-display">---</div>
+        <div id="utcOffsetInfo" class="meta">UTC Offset: --</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
