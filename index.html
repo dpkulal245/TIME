@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinpoint Time Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Pinpoint Time Finder</h1>
+      <p>Click anywhere on the map, use GPS, or enter coordinates to get exact Solar &amp; Longitudinal Zone Time.</p>
+    </header>
+
+    <div class="controls-bar">
+      <div class="coord-inputs">
+        <label>
+          Latitude
+          <input type="number" id="latInput" step="0.0001" min="-90" max="90" value="12.2958" />
+        </label>
+        <label>
+          Longitude
+          <input type="number" id="lngInput" step="0.0001" min="-180" max="180" value="76.6394" />
+        </label>
+        <button id="applyCoordsBtn" class="btn primary">Go to Coordinates</button>
+      </div>
+      <button id="gpsBtn" class="btn secondary">📍 Use My GPS</button>
+    </div>
+
+    <div class="presets">
+      <span>Quick Presets:</span>
+      <button class="preset-btn" data-lat="12.2958" data-lng="76.6394" data-name="Mysuru, India">Mysuru</button>
+      <button class="preset-btn" data-lat="51.4769" data-lng="0.0005" data-name="Greenwich, UK">Greenwich</button>
+      <button class="preset-btn" data-lat="40.7128" data-lng="-74.0060" data-name="New York, USA">New York</button>
+      <button class="preset-btn" data-lat="35.6762" data-lng="139.6503" data-name="Tokyo, Japan">Tokyo</button>
+      <button class="preset-btn" data-lat="-33.8688" data-lng="151.2093" data-name="Sydney, Australia">Sydney</button>
+      <button class="preset-btn" data-lat="-23.5505" data-lng="-46.6333" data-name="São Paulo, Brazil">São Paulo</button>
+    </div>
+
+    <div class="map-wrapper">
+      <canvas id="worldMap" width="1000" height="500"></canvas>
+      <div class="map-hint">Click anywhere on the world grid to drop a pin</div>
+    </div>
+
+    <div class="location-banner">
+      Selected Location: <strong id="locationLabel">Mysuru, India (12.2958°, 76.6394°)</strong>
+    </div>
+
+    <div class="cards-grid">
+      <div class="time-card solar">
+        <div class="card-header">
+          <h2>True Solar Time</h2>
+          <span class="badge">Astronomical</span>
+        </div>
+        <div class="clock-display" id="solarTime">--:--:--</div>
+        <div class="date-display" id="solarDate">---</div>
+        <p class="card-desc">Calculated from exact longitude (4 min/degree) adjusted by the Equation of Time.</p>
+      </div>
+
+      <div class="time-card zone">
+        <div class="card-header">
+          <h2>15° Zone Time</h2>
+          <span class="badge" id="zoneOffsetBadge">UTC +05:00</span>
+        </div>
+        <div class="clock-display" id="zoneTime">--:--:--</div>
+        <div class="date-display" id="zoneDate">---</div>
+        <p class="card-desc">Standardized nautical/geographical time zone based on 15° longitudinal bands.</p>
+      </div>
+
+      <div class="time-card utc">
+        <div class="card-header">
+          <h2>Coordinated Universal Time</h2>
+          <span class="badge">UTC +00:00</span>
+        </div>
+        <div class="clock-display" id="utcTime">--:--:--</div>
+        <div class="date-display" id="utcDate">---</div>
+        <p class="card-desc">Global reference time at the Prime Meridian (0° longitude).</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
